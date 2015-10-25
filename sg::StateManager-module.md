@@ -1,5 +1,3 @@
-# sg::StateManager
-
 StateManager is a singleton class that manages a stack of all the game states.
 
 ## Public Member Functions
