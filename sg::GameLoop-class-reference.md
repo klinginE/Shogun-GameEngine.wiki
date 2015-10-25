@@ -11,7 +11,7 @@ GameLoop is a singleton class that keeps the game running. It manages the screen
 
 #### `GameLoop & inst()`
 
-Used to access all the other member functions. As an example: `sg::GameLoop.inst().play()`
+Used to access all the other member functions. As an example: `sg::GameLoop.inst().start()`
 
 #### `void start()`
 
