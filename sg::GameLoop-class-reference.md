@@ -5,7 +5,7 @@ GameLoop is a singleton class that keeps the game running. It manages the screen
 | Return Type | Function Name | Function Input |
 |:----------- |:------------- |:-------------- |
 | GameLoop & | inst | |
-| | play | |
+| | start | |
 
 ## Member Function Documentation
 
@@ -13,6 +13,6 @@ GameLoop is a singleton class that keeps the game running. It manages the screen
 
 Used to access all the other member functions. As an example: `sg::GameLoop.inst().play()`
 
-#### `void play()`
+#### `void start()`
 
 Starts the gameloop. This function is usually called in the main() function to give control of the program over to Shogun.
