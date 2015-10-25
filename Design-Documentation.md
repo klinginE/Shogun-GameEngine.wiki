@@ -1,2 +1,0 @@
-# Shogun Design
-Shogun 
