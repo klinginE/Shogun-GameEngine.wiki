@@ -15,11 +15,11 @@ Currently Shogun has two modules
 
 #### Management
 
-The Management module provides all the classes for the user to run their game. It contains controller classes that handle the game states and manages the game loop. It also contains manager classes that keep track of image resources as well as additional game object management.
+The Management module provides all the classes for the user to run their game. It contains controller classes that handle the game states and manages the game loop. It also contains manager classes that keep track of image and other resources as well as additional game elements.
 
 #### Elements
 
-The elements module contains classes that make up the objects inside the game.
+The elements module contains classes that make up the objects inside the game. Not all elements have graphical representations, but all of them make up the game Model.
 
 #### List of Classes
 
@@ -27,3 +27,4 @@ The elements module contains classes that make up the objects inside the game.
 |:-----------|
 | [GameLoop](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameLoop-class-reference)         |
 | [StateManager](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::StateManager-class-reference) |
+| [CollisionManager](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::CollisionManager-class-reference) |
