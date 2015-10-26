@@ -19,4 +19,11 @@ The Management module provides all the classes for the user to run their game. I
 
 #### Elements
 
-The elements module contains 
+The elements module contains classes that make up the objects inside the game.
+
+#### List of Classes
+
+| Management |
+|:-----------|
+| [GameLoop](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameLoop-class-reference)         |
+| [StateManager](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::StateManager-class-reference) |
