@@ -1,4 +1,4 @@
-# Welcome to the Shogun-GameEngine wiki!
+## Welcome to the Shogun-GameEngine wiki!
 Shogun is an open source C++ game engine being developed by a peer, and myself. It is currently in the very early phases of development.
 
 #### Documentation
