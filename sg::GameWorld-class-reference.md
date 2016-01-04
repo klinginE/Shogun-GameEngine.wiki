@@ -6,49 +6,95 @@ To be used, an object of type "GameWorld" needs to be appended to the list of ga
 
 ## Constructors
 
-| Constructor Input |
-|:----------------- |
-| InputManager * |
-| std::vector<Entity *> entities |
-| InputManager *inputManager, std::vector<Entity *> entities |
+`GameWorld()`
+`GameWorld(InputManager *)`
+`GameWorld(std::vector<Entity *>)`
+`GameWorld(InputManager *, std::vector<Entity *>)`
 
 ## Public Member Functions
 
-| Return Type | Function Name | Function Input |
-|:----------- |:------------- |:-------------- |
-| | update | sf::Time |
-| | addEntity | Entity * |
-| | removeEntity | Entity * |
-| const std::vector<Entity *> | getEntities | |
-| | activateCollisions | |
-| | deactivateCollisions | |
-| bool | getCollisionStatus | |
-| | activateInput | |
-| | deactivateInput | |
-| bool | getInputStatus | |
-| | setVerticalScanline | |
-| | setHorizontalScanline | |
-| sg::scanline_t | getScanlineStatus | |
-| | setInputManager | InputManager * |
+`virtual void update(sf::Time &)`
+`void addEntity(Entity *)`
+`const std::vector<Entity *> & getEntities()`
+`void activateCollisions()`
+`void deactivateCollisions()`
+`bool getCollisionStatus()`
+`void activateInput()`
+`void deactivateInput()`
+`bool getInputStatus()`
+`void setVerticalScanline()`
+`void setHorizontalScanline()`
+`scanline_t getScanlineStatus()`
+`void setInputManager(sg::InputManager *)`
+
+## Constructor Documentation
+
+#### `GameWorld()`
+
+TODO: Add description here
+
+#### `GameWorld(InputManager *)`
+
+TODO: Add description here
+
+#### `GameWorld(std::vector<Entity *>)`
+
+TODO: Add description here
+
+#### `GameWorld(InputManager *, std::vector<Entity *>)`
+
+TODO: Add description here
 
 ## Member Function Documentation
 
-#### `void registerEntity(Entity *entity)`
+`virtual void update(sf::Time &)`
 
-Registers the entity to be used in collision detection. Make sure to register new entities as they are created.
+TODO: Add description here
 
-#### `void unregisterEntity(Entity *entity)`
+`void addEntity(Entity *)`
 
-Unregisters an entity from being used in collision detection. Make sure to un-register entities that are not used anymore.
+TODO: Add description here
 
-#### `bool isEntityRegistered(Entity *entity)`
+`const std::vector<Entity *> & getEntities()`
 
-Checks if an entity has been registered.
+TODO: Add description here
 
-#### `int numEntitiesRegistered(Entity *entity)`
+`void activateCollisions()`
 
-Returns the number of entities that are currently registered.
+TODO: Add description here
 
-#### `void detectCollisions()`
+`void deactivateCollisions()`
 
-Detects collisions between entities, calls the entities' `collision()` function for entities which have collided.
+TODO: Add description here
+
+`bool getCollisionStatus()`
+
+TODO: Add description here
+
+`void activateInput()`
+
+TODO: Add description here
+
+`void deactivateInput()`
+
+TODO: Add description here
+
+`bool getInputStatus()`
+
+TODO: Add description here
+
+`void setVerticalScanline()`
+
+TODO: Add description here
+
+`void setHorizontalScanline()`
+
+TODO: Add description here
+
+`scanline_t getScanlineStatus()`
+
+TODO: Add description here
+
+`void setInputManager(sg::InputManager *)`
+
+TODO: Add description here
