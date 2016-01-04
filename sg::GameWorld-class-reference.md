@@ -47,54 +47,54 @@ TODO: Add description here
 
 ## Member Function Documentation
 
-`virtual void update(sf::Time &)`
+#### `virtual void update(sf::Time &)`
 
 TODO: Add description here
 
-`void addEntity(Entity *)`
+#### `void addEntity(Entity *)`
 
 TODO: Add description here
 
-`const std::vector<Entity *> & getEntities()`
+#### `const std::vector<Entity *> & getEntities()`
 
 TODO: Add description here
 
-`void activateCollisions()`
+#### `void activateCollisions()`
 
 TODO: Add description here
 
-`void deactivateCollisions()`
+#### `void deactivateCollisions()`
 
 TODO: Add description here
 
-`bool getCollisionStatus()`
+#### `bool getCollisionStatus()`
 
 TODO: Add description here
 
-`void activateInput()`
+#### `void activateInput()`
 
 TODO: Add description here
 
-`void deactivateInput()`
+#### `void deactivateInput()`
 
 TODO: Add description here
 
-`bool getInputStatus()`
+#### `bool getInputStatus()`
 
 TODO: Add description here
 
-`void setVerticalScanline()`
+#### `void setVerticalScanline()`
 
 TODO: Add description here
 
-`void setHorizontalScanline()`
+#### `void setHorizontalScanline()`
 
 TODO: Add description here
 
-`scanline_t getScanlineStatus()`
+#### `scanline_t getScanlineStatus()`
 
 TODO: Add description here
 
-`void setInputManager(sg::InputManager *)`
+#### `void setInputManager(sg::InputManager *)`
 
 TODO: Add description here
