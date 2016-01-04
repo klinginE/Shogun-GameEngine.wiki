@@ -13,19 +13,19 @@ To be used, an object of type "GameWorld" needs to be appended to the list of ga
 
 ## Public Member Functions
 
-    virtual void update(sf::Time &)`
-    void addEntity(Entity *)`
-    const std::vector<Entity *> & getEntities()`
-    void activateCollisions()`
-    void deactivateCollisions()`
-    bool getCollisionStatus()`
-    void activateInput()`
-    void deactivateInput()`
-    bool getInputStatus()`
-    void setVerticalScanline()`
-    void setHorizontalScanline()`
-    scanline_t getScanlineStatus()`
-    void setInputManager(sg::InputManager *)`
+    virtual void update(sf::Time &)
+    void addEntity(Entity *)
+    const std::vector<Entity *> & getEntities()
+    void activateCollisions()
+    void deactivateCollisions()
+    bool getCollisionStatus()
+    void activateInput()
+    void deactivateInput()
+    bool getInputStatus()
+    void setVerticalScanline()
+    void setHorizontalScanline()
+    scanline_t getScanlineStatus()
+    void setInputManager(sg::InputManager *)
 
 ## Constructor Documentation
 
