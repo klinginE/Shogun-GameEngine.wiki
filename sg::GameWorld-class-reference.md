@@ -6,15 +6,13 @@ To be used, an object of type "GameWorld" needs to be appended to the list of ga
 
 ## Constructors
 
-`
-GameWorld()
+`GameWorld()`
 
-GameWorld(InputManager *)
+`GameWorld(InputManager *)`
 
-GameWorld(std::vector<Entity *>)
+`GameWorld(std::vector<Entity *>)`
 
-GameWorld(InputManager *, std::vector<Entity *>)
-`
+`GameWorld(InputManager *, std::vector<Entity *>)`
 
 ## Public Member Functions
 
