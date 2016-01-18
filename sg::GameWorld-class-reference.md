@@ -6,26 +6,26 @@ To be used, an object of type "GameWorld" needs to be appended to the list of ga
 
 ## Constructors
 
-    [GameWorld()](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#gameworld)
-    [GameWorld(InputManager *)](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#gameworldinputmanager-)
-    [GameWorld(std::vector<Entity *>)](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#gameworldstdvectorentity-)
-    [GameWorld(InputManager *, std::vector<Entity *>)](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#gameworldinputmanager--stdvectorentity-)
+    GameWorld()
+    GameWorld(InputManager *)
+    GameWorld(std::vector<Entity *>)
+    GameWorld(InputManager *, std::vector<Entity *>)
 
 ## Public Member Functions
 
-    [virtual void update(sf::Time &)](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#virtual-void-updatesftime-)
-    [void addEntity(Entity *)](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#void-addentityentity-)
-    [const std::vector<Entity *> & getEntities()](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#const-stdvectorentity---getentities)
-    [void activateCollisions()](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#void-activatecollisions)
-    [void deactivateCollisions()](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#void-deactivatecollisions)
-    [bool getCollisionStatus()](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#bool-getcollisionstatus)
-    [void activateInput()](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#void-activateinput)
-    [void deactivateInput()](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#void-deactivateinput)
-    [bool getInputStatus()](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#bool-getinputstatus)
-    [void setVerticalScanline()](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#void-setverticalscanline)
-    [void setHorizontalScanline()](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#void-sethorizontalscanline)
-    [scanline_t getScanlineStatus()](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#scanline_t-getscanlinestatus)
-    [void setInputManager(sg::InputManager *)](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference#void-setinputmanagersginputmanager-)
+    virtual void update(sf::Time &)
+    void addEntity(Entity *)
+    const std::vector<Entity *> & getEntities()
+    void activateCollisions()
+    void deactivateCollisions()
+    bool getCollisionStatus()
+    void activateInput()
+    void deactivateInput()
+    bool getInputStatus()
+    void setVerticalScanline()
+    void setHorizontalScanline()
+    scanline_t getScanlineStatus()
+    void setInputManager(sg::InputManager *)
 
 ## Constructor Documentation
 
