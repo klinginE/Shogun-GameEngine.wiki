@@ -31,19 +31,21 @@ To be used, an object of type "GameWorld" needs to be appended to the list of ga
 
 #### `GameWorld()`
 
-TODO: Add description here
+By default, GameWorld has no InputManager, input is set to be inactive, collision is set to be active, and scan-line for collision detection is set to scan horizontally.
 
 #### `GameWorld(InputManager *)`
 
-TODO: Add description here
+This constructor initializes GameWorld's InputManager, and sets input to be active.
+
+By default, collision is set to be active, and scan-line for collision detection is set to scan horizontally.
 
 #### `GameWorld(std::vector<Entity *>)`
 
-TODO: Add description here
+This constructor initializes the GameWorld's list of entities. Other parameters are set the same as the default constructor.
 
 #### `GameWorld(InputManager *, std::vector<Entity *>)`
 
-TODO: Add description here
+This constructor initializes GameWorld's 
 
 ## Member Function Documentation
 
