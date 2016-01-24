@@ -53,7 +53,12 @@ Initializes both GameWorld's input manager and entity list. Input is set to be a
 
 Handles updating of entities which exist within this world.
 
-`update()` does 4 things. It calls InputManager's processInput function, removes entities marked for deletion, calls entities' update functions, and detects collision between entities via the scan-line method. When two entities collide, their handleCollision function will be called.
+`update()` does 4 things:
+
+* Calls InputManager's processInput function
+* Removes entities marked for deletion
+* Calls entities' update functions
+* Detects collision between entities via the scan-line method. When two entities collide, their handleCollision function will be called.
 
 #### `void addEntity(Entity *)`
 
