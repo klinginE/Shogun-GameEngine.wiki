@@ -31,7 +31,7 @@ To be used, an object of type "GameWorld" needs to be appended to the list of ga
 
 #### `GameWorld()`
 
-    By default, GameWorld has no InputManager, input is set to be inactive, collision is set to be active, and scan-line for collision detection is set to scan horizontally.
+By default, GameWorld has no InputManager, input is set to be inactive, collision is set to be active, and scan-line for collision detection is set to scan horizontally.
 
 #### `GameWorld(InputManager *)`
 
