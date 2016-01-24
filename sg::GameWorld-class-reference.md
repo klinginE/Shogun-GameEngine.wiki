@@ -35,68 +35,74 @@ By default, GameWorld has no InputManager, input is set to be inactive, collisio
 
 #### `GameWorld(InputManager *)`
 
-This constructor initializes GameWorld's InputManager, and sets input to be active.
+Initializes GameWorld's InputManager, and sets input to be active.
 
 By default, collision is set to be active, and scan-line for collision detection is set to scan horizontally.
 
 #### `GameWorld(std::vector<Entity *>)`
 
-This constructor initializes the GameWorld's list of entities. Other parameters are set the same as the default constructor.
+Initializes the GameWorld's list of entities. Other parameters are set the same as the default constructor.
 
 #### `GameWorld(InputManager *, std::vector<Entity *>)`
 
-This constructor initializes GameWorld's 
+Initializes both GameWorld's input manager and entity list. Input is set to be active.
 
 ## Member Function Documentation
 
 #### `virtual void update(sf::Time &)`
 
-TODO: Add description here
+Handles updating of entities which exist within this world.
+
+`update()` does 4 things. It calls InputManager's processInput function, removes entities marked for deletion, calls entities' update functions, and detects collision between entities via the scan-line method. When two entities collide, their handleCollision function will be called.
 
 #### `void addEntity(Entity *)`
 
-TODO: Add description here
+Adds an entity to this world. After calling this function, the passed in entity will be displayed by all corresponding GameWindows, and will be updated automatically according to their update functions. If collision is activated, they will also collide with each-other according to their handleCollision functions.
 
 #### `const std::vector<Entity *> & getEntities()`
 
-TODO: Add description here
+Returns a vector that contains all the entities within this world. This function is used by GameWindow to determine which entities to display.
 
 #### `void activateCollisions()`
 
-TODO: Add description here
+Activates collision for this world.
 
 #### `void deactivateCollisions()`
 
-TODO: Add description here
+Deactivates collision for this world.
 
 #### `bool getCollisionStatus()`
 
-TODO: Add description here
+Returns whether collision is activated for this world.
 
 #### `void activateInput()`
 
-TODO: Add description here
+Activates this world's user input. When input is activated, the world's update function will call its InputManager's `handleInput()` function.
 
 #### `void deactivateInput()`
 
-TODO: Add description here
+Deacivates this world's user input.
 
 #### `bool getInputStatus()`
 
-TODO: Add description here
+Returns whether this world's user input is activated.
 
 #### `void setVerticalScanline()`
 
-TODO: Add description here
+Sets the scan-line used for detecting collision within this world to vertical mode. A vertical scan-line is useful for games where entities are spread out in the vertical direction.
 
 #### `void setHorizontalScanline()`
 
-TODO: Add description here
+Sets the scan-line used for detecting collision within this world to horizontal mode. A horizontal scan-line is useful for games where entities are spread out in the horizontal direction.
 
 #### `scanline_t getScanlineStatus()`
 
-TODO: Add description here
+Returns whether the scan-line used for detecting collision within this world is set to the horizontal or vertical configuration.
+
+Returns `sg::scanline_t::VERTICAL` if scan-line is in the vertical configuration.
+
+Returns `sg::scanline_t::HORIZONTAL` if scan-line is in the horizontal configuration.
 
 #### `void setInputManager(sg::InputManager *)`
 
-TODO: Add description here
+Sets the input manager used for controlling this world. Input is not activated when this function is called, so `activateInput()` may also have to be called.
