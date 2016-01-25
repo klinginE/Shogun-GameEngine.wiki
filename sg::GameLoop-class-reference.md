@@ -27,4 +27,4 @@ Starts the gameloop. This function gives control of the program over to Shogun.
 
 #### `sf::RenderWindow & getRenderWindow()`
 
-Returns the SFML render window. This function is used to access the SFML render window from anywhere. Using this function, developers can do several things including getting/setting the size of the window, setting the window to fullscreen, and even take a screenshot.
+Returns the SFML render window. This function is used to access the SFML render window from anywhere. Using this function, developers can do several things including getting/setting the size of the window, setting the window to fullscreen, and even taking a screenshot.
