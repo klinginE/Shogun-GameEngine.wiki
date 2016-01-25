@@ -1,13 +1,15 @@
 StateManager is a singleton class that manages a stack of all the game states.
 
+## Constructors
+
+As a singleton, StateManager has no constructors.
+
 ## Public Member Functions
 
-| Return Type | Function Name | Function Input |
-|:----------- |:------------- |:-------------- |
-| StateManager & | inst | |
-| | pushState | GameState * |
-| GameState * | popState | |
-| GameState * | curState | |
+    StateManager & inst()
+    void pushState(GameState *state)
+    GameState * popState()
+    GameState * peekState()
 
 ## Member Function Documentation
 
@@ -25,6 +27,6 @@ Removes the game-state from the top of the stack, and returns a pointer to this 
 
 Returns a NULL pointer if the stack is currently empty.
 
-#### `GameState * curState()`
+#### `GameState * peekState()`
 
 Returns a pointer to the current state the game is in. This function is called by sg::GameLoop to make sure the game is always running in its current state.
