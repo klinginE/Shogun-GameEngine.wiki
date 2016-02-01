@@ -3,9 +3,12 @@ Shogun is an open source C++ game engine being developed by a peer, and myself. 
 
 #### Documentation
 1. [Design Overview](https://github.com/klinginE/Shogun-GameEngine/wiki/Design-Overview)
-2. [GameLoop](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameLoop-class-reference)
-3. [StateManager](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::StateManager-class-reference)
-4. [InputManager]
-5. [GameState]
-6. [GameWorld]
-7. [GameWindow]
+2. [GameLoop class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameLoop-class-reference)
+3. [StateManager class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::StateManager-class-reference)
+4. [InputManager class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::InputManager-class-reference)
+5. [GameState class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameState-class-reference)
+6. [GameWorld class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference)
+7. [GameWindow class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWindow-class-reference)
+8. [BoundingShape class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::BoundingShape-class-reference)
+9. [AnimatedSprite class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::AnimatedSprite-class-reference)
+10. [Entity class]
