@@ -102,5 +102,5 @@ Public member functions are also inherited from [sf::Transformable](http://www.s
 
 
 
-#### `bool collides(const BoundingShape &, sf::Vector2f &, const sf::Transformable &, const `sf::Transformable &) const
+#### `bool collides(const BoundingShape &, sf::Vector2f &, const sf::Transformable &, const sf::Transformable &) const`
 
