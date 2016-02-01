@@ -31,8 +31,7 @@ Public member functions are also inherited from [sf::Transformable](http://www.s
 ## Member Function Documentation
 
 #### `std::vector<sf::Shape *>::size_type getNumOfShapes() const`
-
-
+This function returns the number of shapes that are stored within the object. If no shapes are present this function will return 0. When programming with std::vector<sf::Shape *>::size_type one can treat them as integers.
 
 #### `const sf::Shape *getShape(uint32_t) const`
 
