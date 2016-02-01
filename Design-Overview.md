@@ -25,6 +25,12 @@ The elements module contains classes that make up the objects inside the game. N
 
 | Management |
 |:-----------|
-| [GameLoop](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameLoop-class-reference)         |
-| [StateManager](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::StateManager-class-reference) |
-| [CollisionManager](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::CollisionManager-class-reference) |
+| [GameLoop class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameLoop-class-reference) |
+| [StateManager class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::StateManager-class-reference) |
+| [InputManager class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::InputManager-class-reference) |
+| [GameState class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameState-class-reference) |
+| [GameWorld class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWorld-class-reference) |
+| [GameWindow class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWindow-class-reference) |
+| [BoundingShape class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::BoundingShape-class-reference) |
+| [AnimatedSprite class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::AnimatedSprite-class-reference) |
+| [Entity class] |
