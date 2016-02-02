@@ -1,17 +1,14 @@
-TODO: Add description here
+AnimatedSprite inherits from [sf::Sprite](http://www.sfml-dev.org/documentation/2.3.2/classsf_1_1Sprite.php)
 
 ## Constructors
-
     AnimatedSprite()
     AnimatedSprite(sf::Time)
     AnimatedSprite(sf::Time, const sf::Texture &)
 
 ## Deconstructor
-
     ~AnimatedSprite()
 
 ## Public Member Functions
-
     std::vector<sf::IntRect>::size_type getNumOfFrames() const
     const sf::Transformable *getFrameBound(uint32_t) const
     const sf::IntRect *getFrameRect(uint32_t) const
@@ -42,7 +39,6 @@ TODO: Add description here
 ## Constructor Documentation
 
 #### `AnimatedSprite()`
-
 
 
 #### `AnimatedSprite(sf::Time)`
