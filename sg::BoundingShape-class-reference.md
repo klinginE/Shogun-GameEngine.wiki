@@ -62,5 +62,5 @@ Will return the coarse grain rectangle that surrounds the entire bounding shape 
 #### `sf::FloatRect getGlobalBounds() const`
 Will return the coarse grain rectangle that surrounds the entire bounding shape such that all shape and BoundingShape transformations are taken into account.
 
-#### `bool collides(const BoundingShape &bs, sf::Vector2f &least, const sf::Transformable &globalTrans1, const sf::Transformable &globalTrans2)  const`
+#### bool collides(const BoundingShape &bs, sf::Vector2f &least, const sf::Transformable &globalTrans1, const sf::Transformable &globalTrans2)  const
 Returns true if bs is colliding with the calling object, false otherwise. The minimum distance necessary to move the calling object such that once moved it will no longer be colliding with bs will be placed in the parameter least.
