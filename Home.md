@@ -11,4 +11,4 @@ Shogun is an open source C++ game engine being developed by a peer, and myself. 
 7. [GameWindow class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::GameWindow-class-reference)
 8. [BoundingShape class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::BoundingShape-class-reference)
 9. [AnimatedSprite class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::AnimatedSprite-class-reference)
-10. [Entity class]
+10. [Entity class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::Entity-class-reference)
