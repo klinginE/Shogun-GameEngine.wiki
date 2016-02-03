@@ -137,28 +137,29 @@ Returns a rectangle that encapsulates the sf::Transformables of the calling Enti
 #### `sf::FloatRect getTextureBounds(bool useGlobal=true) const`
 Returns a rectangle that encapsulates the sf::Drawables of the calling Entity's components. If useGlobal is true, then all transformations will be applied when calculating the bounds, otherwise, no transformations are applied during the calculations resulting in the local bounds being returned.
 
-#### `std::vector<Component *>::size_type addDrawable(sf::Drawable &newDrawable, bool makeTransformable=true)`
+#### `std::vector<sg::Component *>::size_type addDrawable(sf::Drawable &newDrawable, bool makeTransformable=true)`
+Adds a component to the calling entity with the passed in sf::Drawable. If makeTransformable is true and newDrawable can be cast into a sf::Transformable, then newDrawable will also be used as the transformable for the new component, otherwise, newDrawable is only added as a sf::Drawable. This function will return the index in which the sf::Drawable is added. std::vector<sg::Component *>::size_type can be treated like int. If newDrawable is used as a sf::Transformable and it is a sg::Entity then this function will throw an invalid_argument exception.
 
-
-#### `std::vector<Component *>::size_type addTransformable(sf::Transformable &newTransformable, bool makeDrawable=true)`
-
+#### `std::vector<sg::Component *>::size_type addTransformable(sf::Transformable &newTransformable, bool makeDrawable=true)`
+Adds a component to the calling entity with the passed in sf::Transformable. If makeDrawable is true and newTransformable can be cast into a sf::Drawable, then newTransformable will also be used as the sf::Drawable for the new component, otherwise, newTransformable is only added as a sf::Transformable. This function will return the index in which the sf::Transformable is added. std::vector<sg::Component *>::size_type can be treated like int. If newTransformable is a sg::Entity then this function will throw an invalid_argument exception.
 
 #### `std::vector<Component *>::size_type addComponent(sf::Drawable &newDrawable, sf::Transformable &newTransformable)`
-
+Adds a component to the calling entity with the passed in sf::Drawable and sf::Transformable. This function will return the index in which the sf::Transformable is added. std::vector<sg::Component *>::size_type can be treated like int. If newTransformable is a sg::Entity then this function will throw an invalid_argument exception.
 
 #### `std::pair<sf::Drawable *, sf::Transformable *> removeComponent(uint32_t idx)`
-
+Removes the component from entity at the given idx. The removed sf::Drawable and sf::Transformable are returned as a pair. **Be carefull!** Often the sf::Drawable and sf::Transformable point to the same location in memory. Make sure to check this before manipulate that memory location. If idx is not a valid index then both parts of the pair will be NULL.
 
 #### `std::vector<Entity *>::size_type addPossession(Entity &newPossession)`
-
+Adds an entity as a new possession to the calling entity. If newPossession points to the same location as the calling Entity or any of its ancestors, then the newPossession will not be added. If the newPossession already owned by another Entity then it will be removed from that entity and the calling Entity will become newPossession's owner. This function will return the index that newPossession was added to. std::vector<Entity *>::size_type can be treated like an int.
 
 #### `Entity *removePossession(uint32_t idx)`
-
+Removes the possession of the entity at the location of idx. The removed possession will be returned by this method. If idx is not a valid index then NULL will be returned.
 
 #### `int removePossession(Entity &removePossession)`
-
+Removes the possession of the entity that points to the same location as removePossession. The index of the removed possession will be returned by this method. If removePossession is not one of the calling entity's possessions then -1 will be returned.
 
 #### `virtual void update(sf::Time tslu)`
-
+Updates the calling entity by the amount of time passed in. When inheriting from Entity overwrite this function to handle how your inherited class handles the update portion of the game loop. It is highly recommended that if this function is overwritten in an inherited class that Entity::update(tslu) is still called because it handles the updating of all components correctly for you.
 
 #### `virtual void draw(sf::RenderStates states=sf::RenderStates::Default)`
+Draw the calling entity to the screen under the passed in states. When inheriting from Entity overwrite this function to handle how your inherited class draws itself to the screen. It is highly recommended that if this function is overwritten in an inherited class that Entity::draw(states) is still called because it handles the drawing of all components correctly for you.
