@@ -36,4 +36,4 @@ The elements module contains classes that make up the objects inside the game. N
 |:---------|
 | [BoundingShape](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::BoundingShape-class-reference) |
 | [AnimatedSprite](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::AnimatedSprite-class-reference) |
-| [Entity] |
+| [Entity](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::Entity-class-reference)|
