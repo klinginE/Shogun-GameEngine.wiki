@@ -1,11 +1,6 @@
-## Constructors
-
-The constructors for BoundingShape are inherited from [sf::Transformable](http://www.sfml-dev.org/documentation/2.0/classsf_1_1Transformable.php)
+This class publicly inherits from [sf::Transformable](http://www.sfml-dev.org/documentation/2.0/classsf_1_1Transformable.php)
 
 ## Public Member Functions
-
-Public member functions are also inherited from [sf::Transformable](http://www.sfml-dev.org/documentation/2.0/classsf_1_1Transformable.php)
-
     std::vector<sf::Shape *>::size_type getNumOfShapes() const
     const sf::Shape *getShape(uint32_t) const
     std::vector<sf::Shape *>::size_type addShape(sf::Shape &)
