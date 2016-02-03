@@ -74,7 +74,7 @@ Public member functions are also inherited from [sf::Transformable](http://www.s
 
 ## Protected Member Function Documentation
 
-# `virtual void handleCollision(const Entity &, const std::vector<sf::Vector2f> &)`
+###### `virtual void handleCollision(const Entity &, const std::vector<sf::Vector2f> &)`
 
 ## Public Member Function Documentation
 
