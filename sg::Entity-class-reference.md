@@ -8,7 +8,7 @@ This class publicly inherits from [sf::Transformable](http://www.sfml-dev.org/do
     ~Entity()
 
 ## Protected Member Variables
-    std::vector<Component *> components
+    std::vector<sg::Component *> components
     std::vector<Entity *> possessions
     Entity *owner
     bool isCollidable
@@ -62,7 +62,7 @@ Basic deconstructor. Automatically gets called when the object loses scope. Dele
 ## Protected Member Variable Documentation
 
 #### `std::vector<sg::Component *> components`
-When inheriting the Entity class this std::vector of sg::Components will become a private member to the inherited class. These sg::Component objects are what make up the entity both graphically and in terms of shape. Components have both a sf::Drawable member and a sf::Transformable member. The sf::Drawable member is used to render to the screen while the sf::Transformable member is used internally as the shape of the entity. Often the sf::Drawable member points to the same location in memory as sf::Transformable. Therefore, when modifying one a check must be made to see if the other will also be modified. Also, the Entity deconstructor assumes that all components have been allocated using the 'new' keyword. Therefore, if any component is to added outside of Entity's code 'new' must be used. In addition, if any component were to be removed outside of Entity's code then 'delete' must also be used.
+When inheriting the Entity class this std::vector of sg::Components will become a private member to the inherited class. These sg::Component objects are what make up the entity both graphically and in terms of shape. sg::Components have both a sf::Drawable member and a sf::Transformable member. The sf::Drawable member is used to render to the screen while the sf::Transformable member is used internally as the shape of the entity. Often the sf::Drawable member points to the same location in memory as sf::Transformable. Therefore, when modifying one a check must be made to see if the other will also be modified. Also, the Entity deconstructor assumes that all components have been allocated using the 'new' keyword. Therefore, if any component is to added outside of Entity's code 'new' must be used. In addition, if any component were to be removed outside of Entity's code then 'delete' must also be used.
 
 #### `std::vector<Entity *> possessions`
 When inheriting the Entity class this std::vector of Entities will become a private member to the inherited class. Entities can own other Entities. When this happens the Entities being owned are stored in this possessions std::vector. No checks are done to see if the same possession is stored multiple times, but this should be avoided as unforeseen problems can be caused by doing this. When a possession is added, a check is done to see if any of the owning entity's ancestors point to the same location as the new possession; this includes the owning entity itself. If this check fails, then the new possession is not added to the owning entity and does not get pushed onto the possessions vector. In addition to this, if the new possession is already owned by an entity, then the new possession is removed from its owner and the new owner is assigned. Ownership does **not** mean that the owner is responsible for drawing, updating, or checking for collision of its possessions, the game state is still responsible for those calls. Ownership **only** implies that any transformations done to the owner, and its ancestors, are applied to its possessions. This means that if an entity is owned by another, then any transformations done to the possessions are all relative to its owner's transformations.
@@ -143,7 +143,7 @@ Adds a component to the calling entity with the passed in sf::Drawable. If makeT
 #### `std::vector<sg::Component *>::size_type addTransformable(sf::Transformable &newTransformable, bool makeDrawable=true)`
 Adds a component to the calling entity with the passed in sf::Transformable. If makeDrawable is true and newTransformable can be cast into a sf::Drawable, then newTransformable will also be used as the sf::Drawable for the new component, otherwise, newTransformable is only added as a sf::Transformable. This function will return the index in which the sf::Transformable is added. std::vector<sg::Component *>::size_type can be treated like int. If newTransformable is a sg::Entity then this function will throw an invalid_argument exception.
 
-#### `std::vector<Component *>::size_type addComponent(sf::Drawable &newDrawable, sf::Transformable &newTransformable)`
+#### `std::vector<sg::Component *>::size_type addComponent(sf::Drawable &newDrawable, sf::Transformable &newTransformable)`
 Adds a component to the calling entity with the passed in sf::Drawable and sf::Transformable. This function will return the index in which the sf::Transformable is added. std::vector<sg::Component *>::size_type can be treated like int. If newTransformable is a sg::Entity then this function will throw an invalid_argument exception.
 
 #### `std::pair<sf::Drawable *, sf::Transformable *> removeComponent(uint32_t idx)`
