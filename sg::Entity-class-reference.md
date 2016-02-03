@@ -71,88 +71,91 @@ When inheriting the Entity class this std::vector of Entities will become a priv
 When inheriting the Entity class this Entity pointer will become a private member to the inherited class. As explained above in possessions, Entities can own other entities. If an Entity object is owned by another this Entity pointer will point to its owner.
 
 #### `bool isCollidable`
+When inheriting the Entity class this bool will become a private member to the inherited class. If isCollidable is true, then collision is done between this entity and other entities. Otherwise no collision is done.
 
 ## Protected Member Function Documentation
 
-#### `virtual void handleCollision(const Entity &, const std::vector<sf::Vector2f> &)`
+#### `virtual void handleCollision(const Entity &e, const std::vector<sf::Vector2f> &collisionVectors)`
+When inheriting the Entity class this method will become a private member to the inherited class. Handle collision is called every time an entity collides with another. The entity that it collides with is passed in a the parameter e. The parameter collisionVectors is used to understand how the calling entity is colliding with e. In theory, if each component of the calling entity were to be moved by the vectors in collisonVectors, then the entities would no longer be colliding. This function is automatically called by the calling entity's collides function.
 
 ## Public Member Function Documentation
 
-#### `bool collides(Entity &)`
-
+#### `bool collides(Entity &e)`
+Check to see if the calling entity is colliding with e. This function is automatically called by GameState during its update loop for all entities stored in the same state. If the calling entity is colliding with the e, then this function will automatically call handleCollision() on both the calling enity and e.
 
 #### `bool getIsCollideable() const`
+Returns true if isCollidable has be set to true, otherwise false.
 
-
-#### `void setIsCollidable(bool)`
-
+#### `void setIsCollidable(bool flag)`
+Sets the value of isCollidable to the passed in flag.
 
 #### `bool getDeletionStatus()`
+Returns true if the calling entity has been marked for deletion, otherwise false.
 
+#### `void setDeletionStatus(bool newDeletionStatus)`
+Set the delete status of the calling entity to the passed in newDeletionStatus.
 
-#### `void setDeletionStatus(bool)`
+#### `std::vector<sg::Component *>::size_type getNumOfComponents() const`
+Returns the number of components that the entity has. std::vector<sg::Component>::size_type can be treated like an int.
 
-
-#### `std::vector<Component *>::size_type getNumOfComponents() const`
-
-#### `std::pair<const sf::Drawable *, const sf::Transformable *>getComponent(uint32_t) const`
-
+#### `std::pair<const sf::Drawable *, const sf::Transformable *>getComponent(uint32_t idx) const`
+Returns the sf::Drawable and sf::Transformable that makes up the component at position idx. If there is no component at idx, then a pair of NULLs is returned. **Be carefull!** Often times the sf::Drawable and sf::Transformable point to the same location in memory. Make sure to check this before manipulating that memory location.
 
 #### `std::vector<Entity *>::size_type getNumOfPossessions() const`
+Returns the number of possessions the entity has. std::vector<Entity *>::size_type can be treated like an int.
 
-
-#### `const Entity *getPossession(uint32_t) const`
-
+#### `const Entity *getPossession(uint32_t idx) const`
+Returns the entity stored at idx in the calling entity's possessions vector. If there is no such index then NULL is returned.
 
 #### `const Entity *getOwner() const`
+Returns the owner of the calling entity. If there is no owner then NULL is returned.
+
+#### `void setOriginComponent(uint32_t idx, const sf::Vector2f &origin)`
+Sets the origin of the component located at idx to the passed in sf::Vector2f. The new origin is always relative to the calling entity's origin. If idx is not a valid index then nothing happens.
+
+#### `void setPositionComponent(uint32_t idx, const sf::Vector2f &position)`
+Sets the position of the component located at idx to the passed in sf::Vector2f. The new position is always relative to the calling entity's position. If idx is not a valid index then nothing happens.
+
+#### `void moveComponent(uint32_t idx, const sf::Vector2f &offset)`
+Moves the position of the component located at idx by the passed in sf::Vector2f. The new position is always relative to the calling entity's position. If idx is not a valid index then nothing happens.
+
+#### `void setRotationComponent(uint32_t idx, float angle, bool useDeg=true)`
+Sets the rotation of the component located at idx to the passed in float. If useDeg is true, then the angle is assumed to be in degrees, otherwise the angle is assumed to be in radians. The new rotation is always relative to the calling entity's rotation. If idx is not a valid index then nothing happens.
+
+#### `void rotateComponent(uint32_t idx, float angle, bool useDeg=true)`
+Rotates the component located at idx by the passed in float. If useDeg is true, then the angle is assumed to be in degrees, otherwise the angle is assumed to be in radians. The new rotation is always relative to the calling entity's rotation. If idx is not a valid index then nothing happens.
+
+#### `void setScaleComponent(uint32_t idx, const sf::Vector2f &factor)`
+Sets the scale of the component located at idx to the passed in sf::Vector2f. The new scale is always relative to the calling entity's scale. If idx is not a valid index then nothing happens.
+
+#### `void scaleComponent(uint32_t idx, const sf::Vector2f &factor)`
+Scales the component located at idx by the passed in sf::Vector2f. The new scale is always relative to the calling entity's scale. If idx is not a valid index then nothing happens.
+
+#### `sf::FloatRect getSurfaceBounds(bool useGlobal=true) const`
+Returns a rectangle that encapsulates the sf::Transformables of the calling Entity's components. If useGlobal is true, then all transformations will be applied when calculating the bounds, otherwise, no transformations are applied during the calculations resulting in the local bounds being returned.
+
+#### `sf::FloatRect getTextureBounds(bool useGlobal=true) const`
+Returns a rectangle that encapsulates the sf::Drawables of the calling Entity's components. If useGlobal is true, then all transformations will be applied when calculating the bounds, otherwise, no transformations are applied during the calculations resulting in the local bounds being returned.
+
+#### `std::vector<Component *>::size_type addDrawable(sf::Drawable &newDrawable, bool makeTransformable=true)`
 
 
-#### `void setOriginComponent(uint32_t, const sf::Vector2f &)`
+#### `std::vector<Component *>::size_type addTransformable(sf::Transformable &newTransformable, bool makeDrawable=true)`
 
 
-#### `void setPositionComponent(uint32_t, const sf::Vector2f &)`
+#### `std::vector<Component *>::size_type addComponent(sf::Drawable &newDrawable, sf::Transformable &newTransformable)`
 
 
-#### `void moveComponent(uint32_t, const sf::Vector2f &)`
+#### `std::pair<sf::Drawable *, sf::Transformable *> removeComponent(uint32_t idx)`
 
 
-#### `void setRotationComponent(uint32_t, float, bool=true)`
+#### `std::vector<Entity *>::size_type addPossession(Entity &newPossession)`
 
 
-#### `void rotateComponent(uint32_t, float, bool=true)`
+#### `Entity *removePossession(uint32_t idx)`
 
 
-#### `void setScaleComponent(uint32_t, const sf::Vector2f &)`
-
-
-#### `void scaleComponent(uint32_t, const sf::Vector2f &)`
-
-
-#### `sf::FloatRect getSurfaceBounds(bool=true) const`
-
-
-#### `sf::FloatRect getTextureBounds(bool=true) const`
-
-
-#### `std::vector<Component *>::size_type addDrawable(sf::Drawable &, bool=true)`
-
-
-#### `std::vector<Component *>::size_type addTransformable(sf::Transformable &, bool=true)`
-
-
-#### `std::vector<Component *>::size_type addComponent(sf::Drawable &, sf::Transformable &)`
-
-
-#### `std::pair<sf::Drawable *, sf::Transformable *> removeComponent(uint32_t)`
-
-
-#### `std::vector<Entity *>::size_type addPossession(Entity &)`
-
-
-#### `Entity *removePossession(uint32_t)`
-
-
-#### `int removePossession(Entity &)`
+#### `int removePossession(Entity &removePossession)`
 
 
 #### `virtual void update(sf::Time tslu)`
