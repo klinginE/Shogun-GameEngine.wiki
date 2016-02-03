@@ -1,4 +1,4 @@
-AnimatedSprite inherits from [sf::Sprite](http://www.sfml-dev.org/documentation/2.3.2/classsf_1_1Sprite.php)
+This class publicly inherits from [sf::Sprite](http://www.sfml-dev.org/documentation/2.3.2/classsf_1_1Sprite.php)
 
 ## Constructors
     AnimatedSprite()
