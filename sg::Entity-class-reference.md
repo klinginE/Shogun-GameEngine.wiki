@@ -1,9 +1,9 @@
 ## Constructors
-Entity()
-Entity(bool)
+    Entity()
+    Entity(bool)
 
 ## Deconstructors
-~Entity()
+    ~Entity()
 
 ## Protected Member Variables
     std::vector<Component *> components
@@ -45,6 +45,19 @@ Public member functions are also inherited from [sf::Transformable](http://www.s
     int removePossession(Entity *)
     virtual void update(sf::Time tslu)
     virtual void draw(sf::RenderStates states=sf::RenderStates::Default)
+
+## Constructor Documentation
+
+####`Entity()`
+
+
+####`Entity(bool)`
+
+
+## Deconstructor Documentation
+
+####`~Entity()`
+
 
 ## Protected Member Variable Documentation
 
