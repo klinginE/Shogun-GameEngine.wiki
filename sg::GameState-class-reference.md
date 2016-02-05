@@ -1,4 +1,4 @@
-TODO: Add description here
+The GameState represents a specific state of the game. Several ideas include a title state, a playing state, or a game over state. Within the game state are lists of game worlds, game windows, and an input manager which contain all the objects which are interacting and displaying while this game state is active.
 
 ## Constructors
 
