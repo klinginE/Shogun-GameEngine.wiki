@@ -4,7 +4,7 @@ Shogun is built on top of SFML and is written in C++. More importantly it follow
 
 ![MVC Diagram](https://github.com/klinginE/Shogun-GameEngine/blob/master/docs/diagrams/2000px-ModelViewControllerDiagram.svg.png)
 
-Both the Model and Controller are provided by Shogun, however some of the Model, such as graphics, is done in SFML. Shogun makes parts of the the Model and Controller visible to the user through its API. In addition, when extending abstract classes of Shogun the user will be required to implement all virtual members and thus will need to be familiar to these portion of the Model and Controller.
+Both the Model and Controller are provided by Shogun, however some of the Model, such as graphics, is done in SFML. Shogun makes parts of the the Model and Controller visible to the user through its API. In addition, when extending abstract classes of Shogun provides default virtual function that will handle most cases, but for extra functionality the user may need to implement some virtual members. Therefore, the developer will need to be familiar to these portion of the Model and Controller if they are to override these methods.
 
 ## Modules
 
