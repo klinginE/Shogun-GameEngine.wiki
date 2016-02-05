@@ -6,14 +6,14 @@ As a singleton, StateManager has no constructors.
 
 ## Public Member Functions
 
-    StateManager & inst()
+    StateManager &inst()
     void pushState(GameState *state)
-    GameState * popState()
-    GameState * peekState()
+    GameState *popState()
+    GameState *peekState()
 
 ## Member Function Documentation
 
-#### `StateManager & inst()`
+#### `StateManager &inst()`
 
 Used to access all the other member functions. As an example, to pop a state, the function call looks like: `sg::StateManager.inst().popState()`
 
@@ -21,12 +21,11 @@ Used to access all the other member functions. As an example, to pop a state, th
 
 Adds a game-state to the top of the stack.
 
-#### `GameState * popState()`
+#### `GameState *popState()`
 
 Removes the game-state from the top of the stack, and returns a pointer to this game state.
-
 Returns a NULL pointer if the stack is currently empty.
 
-#### `GameState * peekState()`
+#### `GameState *peekState()`
 
 Returns a pointer to the current state the game is in. This function is called by sg::GameLoop to make sure the game is always running in its current state.
