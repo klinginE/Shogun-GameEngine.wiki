@@ -1,4 +1,6 @@
-TODO: Add description here
+GameWindow manages the rendering of a specific portion of a game world. Each entity in the world is checked to see if it is within the bounds of the game window, and then is rendered if at least part of it is visible. GameWindow will sort the entities before rendering according to a vertical render order (this will be changed soon to allow more flexibility in render orders).
+
+The underlying functionality of GameWindow is the [SFML View](http://www.sfml-dev.org/documentation/2.0/classsf_1_1View.php). When changing size, position, and rotation of the game window, the same operations are done to a view that the game window manages. Also, SFML's render window is set to render to the view.
 
 ## Constructors
 
@@ -30,81 +32,82 @@ TODO: Add description here
 
 #### `GameWindow()`
 
-
+The default constructor for GameWindow. Sets the window to fill the screen, and be centered around the (0,0) point in its world with no rotation. Also, it defaults to have no world, so a world must be set after using the default constructor.
 
 #### `GameWindow(GameWorld *)`
 
+A constructor that initializes the GameWindow's reference to its world. The positions, sizes, and rotation is set to be their default values (described in `GameWindow()`).
 
+#### `GameWindow(GameWorld *world, sf::Vector2f positionInScreen, sf::Vector2f sizeInScreen, sf::Vector2f positionInWorld, sf::Vector2f sizeInWorld, float rotationInWorld)`
 
-#### `GameWindow(GameWorld *, sf::Vector2f, sf::Vector2f, sf::Vector2f, sf::Vector2f, float)`
+Initializes the world reference, position in screen, size in screen, position in world, size in world, and rotation in world.
 
+#### `GameWindow(GameWorld *world, sf::Vector2f positionInScreen, sf::Vector2f sizeInScreen, sf::Vector2f positionInWorld, sf::Vector2f sizeInWorld)`
 
+Initializes the world reference, position in screen, size in screen, position in world, and size in world.
 
-#### `GameWindow(GameWorld *, sf::Vector2f, sf::Vector2f, sf::Vector2f, sf::Vector2f)`
+#### `GameWindow(GameWorld *world, sf::Vector2f positionInWorld, sf::Vector2f sizeInWorld, float rotationInWorld)`
 
+Initializes the world reference, position in world, size in world, and rotation in world.
 
+#### `GameWindow(GameWorld *world, sf::Vector2f positionInScreen, sf::Vector2f sizeInScreen)`
 
-#### `GameWindow(GameWorld *, sf::Vector2f, sf::Vector2f, float)`
-
-
-
-#### `GameWindow(GameWorld *, sf::Vector2f, sf::Vector2f)`
-
-
+Initializes the world reference, position in screen, and size in screen.
 
 ## Member Function Documentation
 
 #### `virtual void render()`
 
-
+Renders entities in the world that are within the bounds of the game window.
 
 #### `void setWorld(GameWorld *)`
 
-
+Sets the world reference that this game window is pointing to.
 
 #### `GameWorld *getWorld()`
 
-
+Gets the world reference that this game window is pointing to.
 
 #### `void setPosInScreen(sf::Vector2f)`
 
-
+Sets the position of the top left of this game window in the screen.
 
 #### `sf::Vector2f getPosInScreen()`
 
-
+Gets the position of the top left of this game window in the screen.
 
 #### `void setSizeInScreen(sf::Vector2f)`
 
-
+Sets the size of this game window in the screen. A width or height of 1.0 means the window fills the whole with or hight of the screen.
 
 #### `sf::Vector2f getSizeInScreen()`
 
-
+Gets the size of this game window in the screen.
 
 #### `void setPosInWorld(sf::Vector2f)`
 
-
+Sets the position of the center of this game window within the world.
 
 #### `sf::Vector2f getPosInWorld()`
 
-
+Gets the position of the center of this game window within the world.
 
 #### `void setSizeInWorld(sf::Vector2f)`
 
-
+Sets the size of this game window within the world.
 
 #### `sf::Vector2f getSizeInWorld()`
 
-
+Gets the size of this game window within the world.
 
 #### `void setRotInWorld(float)`
 
-
+Sets the rotation of this game window within the world in degrees.
 
 #### `float getRotInWorld()`
 
-
+Gets the rotation of this game window within the world in degrees.
 
 #### `sf::View &getView()`
 
+Gets a reference to the SFML view that this render window manages.
