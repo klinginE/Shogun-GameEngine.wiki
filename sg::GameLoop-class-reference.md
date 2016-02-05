@@ -9,11 +9,11 @@ As a singleton, GameLoop has no constructors.
     static GameLoop & inst()
     void init(sf::Vector2u windowDimensions, sf::String windowName)
     void start()
-    sf::RenderWindow & getRenderWindow()
+    sf::RenderWindow &getRenderWindow()
 
 ## Member Function Documentation
 
-#### `GameLoop & inst()`
+#### `GameLoop &inst()`
 
 Used to access all the other member functions. As an example: `sg::GameLoop.inst().start()`
 
@@ -25,6 +25,6 @@ Initializes the SFML graphics window. The window's dimensions are set to `window
 
 Starts the gameloop. This function gives control of the program over to Shogun.
 
-#### `sf::RenderWindow & getRenderWindow()`
+#### `sf::RenderWindow &getRenderWindow()`
 
 Returns the SFML render window. This function is used to access the SFML render window from anywhere. Using this function, developers can do several things including getting/setting the size of the window and setting the window to fullscreen. Developers can even take a screenshot using this function.
