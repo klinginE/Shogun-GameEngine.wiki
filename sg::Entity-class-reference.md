@@ -84,7 +84,7 @@ When inheriting the Entity class this method will become a private member to the
 Check to see if the calling entity is colliding with e. This function is automatically called by GameState during its update loop for all entities stored in the same state. If the calling entity is colliding with the e, then this function will automatically call handleCollision() on both the calling enity and e.
 
 #### `bool getIsCollideable() const`
-Returns true if isCollidable has be set to true, otherwise false.
+Returns true if isCollidable has been set to true, otherwise false.
 
 #### `void setIsCollidable(bool flag)`
 Sets the value of isCollidable to the passed in flag.
@@ -98,7 +98,7 @@ Set the delete status of the calling entity to the passed in newDeletionStatus.
 #### `std::vector<sg::Component *>::size_type getNumOfComponents() const`
 Returns the number of components that the entity has. std::vector<sg::Component>::size_type can be treated like an int.
 
-#### `std::pair<const sf::Drawable *, const sf::Transformable *>getComponent(uint32_t idx) const`
+#### `std::pair<const sf::Drawable *, const sf::Transformable *> getComponent(uint32_t idx) const`
 Returns the sf::Drawable and sf::Transformable that makes up the component at position idx. If there is no component at idx, then a pair of NULLs is returned. **Be carefull!** Often times the sf::Drawable and sf::Transformable point to the same location in memory. Make sure to check this before manipulating that memory location.
 
 #### `std::vector<Entity *>::size_type getNumOfPossessions() const`
