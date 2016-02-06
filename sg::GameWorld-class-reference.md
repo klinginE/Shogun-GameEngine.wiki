@@ -104,4 +104,4 @@ Returns `sg::scanline_t::HORIZONTAL` if scan-line is in the horizontal configura
 
 #### `void setInputManager(sg::InputManager *)`
 
-Sets the input manager used for controlling this world. Input is not activated when this function is called, so `activateInput()` may also have to be called.
+Sets the input manager used for controlling this world. Input is automatically activated when this function is called.
