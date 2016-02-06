@@ -78,7 +78,7 @@ Gets the position of the top left of this game window in the screen.
 
 #### `void setSizeInScreen(sf::Vector2f)`
 
-Sets the size of this game window in the screen. A width or height of 1.0 means the window fills the whole with or hight of the screen.
+Sets the size of this game window in the screen. A width or height of 1.0 means the window fills the whole width or height of the screen.
 
 #### `sf::Vector2f getSizeInScreen()`
 
