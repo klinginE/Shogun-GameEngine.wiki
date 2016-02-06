@@ -6,7 +6,7 @@ The input manager contains mappings from key presses to function calls. This all
 
 ## Public Member Functions
 
-    void addAction(int key, std::function<void()>)
+    void addAction(int key, std::function<void(sf::Time)>)
     void clearAction(int)
     std::function<void()> getAction(int)
     void processInput()
@@ -19,7 +19,7 @@ The constructor for InputManager does nothing.
 
 ## Member Function Documentation
 
-#### `void addAction(int key, std::function<void()> callback)`
+#### `void addAction(int key, std::function<void(sf::Time)> callback)`
 
 Maps the key to call the callback function when pressed.
 
