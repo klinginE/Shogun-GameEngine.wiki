@@ -6,9 +6,9 @@ The input manager contains mappings from key presses to function calls. This all
 
 ## Public Member Functions
 
-    void addAction(int key, std::function<void()> callback)
-    void clearAction(int key)
-    std::function<void()> getAction(int key)
+    void addAction(int key, std::function<void()>)
+    void clearAction(int)
+    std::function<void()> getAction(int)
     void processInput()
 
 ## Constructor Documentation
