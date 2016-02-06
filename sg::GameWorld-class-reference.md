@@ -1,8 +1,4 @@
-GameWorld performs collision and updating on all entities it sees.
-
-Collision is done using the "sweeping-line" approach to detect collisions in O(n) time.
-
-To be used, an object of type "GameWorld" needs to be appended to the list of gameworlds in a GameState object.
+GameWorld performs collision and updating on all entities it sees. Collision is done using the "sweeping-line" approach to detect collisions in O(n) time. To be used, an object of type "GameWorld" needs to be appended to the list of gameworlds in a GameState object.
 
 ## Constructors
 
@@ -35,9 +31,7 @@ By default, GameWorld has no InputManager, input is set to be inactive, collisio
 
 #### `GameWorld(InputManager *)`
 
-Initializes GameWorld's InputManager, and sets input to be active.
-
-By default, collision is set to be active, and scan-line for collision detection is set to scan horizontally.
+Initializes GameWorld's InputManager, and sets input to be active. By default, collision is set to be active, and scan-line for collision detection is set to scan horizontally.
 
 #### `GameWorld(std::vector<Entity *>)`
 
@@ -64,7 +58,7 @@ Handles updating of entities which exist within this world.
 
 Adds an entity to this world. After calling this function, the passed in entity will be displayed by all corresponding GameWindows, and will be updated automatically according to their update functions. If collision is activated, they will also collide with each-other according to their handleCollision functions.
 
-#### `const std::vector<Entity *> & getEntities()`
+#### `const std::vector<Entity *> &getEntities()`
 
 Returns a vector that contains all the entities within this world. This function is used by GameWindow to determine which entities to display.
 
