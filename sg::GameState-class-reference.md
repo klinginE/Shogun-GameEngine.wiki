@@ -8,9 +8,9 @@ The GameState represents a specific state of the game. Several ideas include a t
 
     virtual void render()
     virtual void update(const sf::Time &)
-    std::list <GameWorld *> & accessGameWorlds()
-    std::list <GameWindow *> & accessGameWindows()
-    InputManager & accessInputManager()
+    std::list <GameWorld *> &accessGameWorlds()
+    std::list <GameWindow *> &accessGameWindows()
+    InputManager &accessInputManager()
 
 ## Constructor Documentation
 
@@ -24,18 +24,18 @@ The default constructor for GameState does nothing.
 
 Calls the render function for each GameWindow within the game state.
 
-#### `virtual void update(const sf::Time &)`
+#### `virtual void update(const sf::Time &tslu)`
 
 Calls the processInput function for the InputManager within the game state, and calls the update function for each GameWorld within the game state.
 
-#### `std::list <GameWorld *> & accessGameWorlds()`
+#### `std::list <GameWorld *> &accessGameWorlds()`
 
 Returns a list of game worlds contained within the game state.
 
-#### `std::list <GameWindow *> & accessGameWindows()`
+#### `std::list <GameWindow *> &accessGameWindows()`
 
 Returns a list of game windows contained within the game state.
 
-#### `InputManager & accessInputManager()`
+#### `InputManager &accessInputManager()`
 
 Returns a reference of the input manager which is being used by the game state.
