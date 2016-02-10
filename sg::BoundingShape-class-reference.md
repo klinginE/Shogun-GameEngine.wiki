@@ -4,7 +4,7 @@ This class publicly inherits from [sf::Transformable](http://www.sfml-dev.org/do
     std::vector<sf::Shape *>::size_type getNumOfShapes() const
     const sf::Shape *getShape(uint32_t) const
     std::vector<sf::Shape *>::size_type addShape(sf::Shape &)
-    const sf::Shape *removeShape(uint32_t)
+    sf::Shape *removeShape(uint32_t)
     void setOriginShape(uint32_t, const sf::Vector2f &)
     void setPositionShape(uint32_t, const sf::Vector2f &)
     void moveShape(uint32t, const sf::Vector2f &)
@@ -14,7 +14,7 @@ This class publicly inherits from [sf::Transformable](http://www.sfml-dev.org/do
     void scaleShape(uint32_t, const sf::Vector2f &)
     sf::FloatRect getLocalBounds() const
     sf::FloatRect getGlobalBounds() const
-    bool collides(const BoundingShape &, sf::Vector2f &, const sf::Transformable &, const sf::Transformable &) const
+    bool collides(const BoundingShape &, std::vector<sf::Vector2f> &, const sf::Transformable &, const sf::Transformable &) const
 
 ## Member Function Documentation
 
@@ -27,7 +27,7 @@ Returns the shaped stored by the calling object at index idx. If no such shape e
 #### `std::vector<sf::Shape *>::size_type addShape(sf::Shape &newShape)`
 Adds newShape to the calling object. All transformations of added shapes are now relative to the origin of calling object.
 
-#### `const sf::Shape *removeShape(uint32_t idx)`
+#### `sf::Shape *removeShape(uint32_t idx)`
 Removes the shape from the calling object that is located at the idx index. The removed shape is then returned. If no such index exists then NULL is returned.
 
 #### `void setOriginShape(uint32_t idx, const sf::Vector2f &origin)`
@@ -57,5 +57,5 @@ Will return the coarse grain rectangle that surrounds the entire bounding shape 
 #### `sf::FloatRect getGlobalBounds() const`
 Will return the coarse grain rectangle that surrounds the entire bounding shape such that all shape and BoundingShape transformations are taken into account.
 
-#### `bool collides(const BoundingShape &bs, sf::Vector2f &least, const sf::Transformable &globalTrans1, const sf::Transformable &globalTrans2)  const`
-Returns true if bs is colliding with the calling object, false otherwise. The minimum distance necessary to move the calling object such that once moved it will no longer be colliding with bs will be placed in the parameter least.
+#### `bool collides(const BoundingShape &bs, std::vector<sf::Vector2f> &collisionVectors, const sf::Transformable &globalTrans1, const sf::Transformable &globalTrans2)  const`
+Returns true if bs is colliding with the calling object, false otherwise. The shape wise distance necessary to move each shape of the calling object such that once moved all shapes will no longer be colliding with bs will be placed in the collisionVectors std::vector.
