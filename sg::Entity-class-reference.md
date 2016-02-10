@@ -27,6 +27,12 @@ This class publicly inherits from [sf::Transformable](http://www.sfml-dev.org/do
     std::vector<Entity *>::size_type getNumOfPossessions() const
     const Entity *getPossession(uint32_t) const
     const Entity *getOwner() const
+    std::pair<sf::Vector2f, float> getGlobalTransform(sf::Transform &) const
+    sf::Vector2f getGlobalPosition() const
+    float getGlobalRotation() const
+    sf::Vector2f getGlobalScale() const
+    void moveGlobally(float, float)
+    void moveGlobally(const sf::Vector2f &)
     void setOriginComponent(uint32_t, const sf::Vector2f &)
     void setPositionComponent(uint32_t, const sf::Vector2f &)
     void moveComponent(uint32_t, const sf::Vector2f &)
@@ -110,6 +116,24 @@ Returns the entity stored at idx in the calling entity's possessions vector. If 
 #### `const Entity *getOwner() const`
 Returns the owner of the calling entity. If there is no owner then NULL is returned.
 
+#### `std::pair<sf::Vector2f, float> getGlobalTransform(sf::Transform &globalTransform) const`
+Changes the passed in sf::Transform such it reflects the total transformations done to the calling entity and its ancestors. As a bonus this function will return a pair where the first element of the pair is the global scale of the entity and the second is the global rotation of this entity.
+
+#### `sf::Vector2f getGlobalPosition() const`
+Returns the total position in the world with taking the global transformation into account.
+
+#### `float getGlobalRotation() const`
+Returns the total rotation in the world with taking the global transformation into account.
+
+#### `sf::Vector2f getGlobalScale() const`
+Returns the total scale of the in the world with taking the global transform into account.
+
+#### `void moveGlobally(float x, float y)`
+Move the calling entity by x and y in the global coordinate system.
+
+#### `void moveGlobally(const sf::Vector2f &offset)`
+Move the calling entity by offset in the global coordinate system.
+
 #### `void setOriginComponent(uint32_t idx, const sf::Vector2f &origin)`
 Sets the origin of the component located at idx to the passed in sf::Vector2f. The new origin is always relative to the calling entity's origin. If idx is not a valid index then nothing happens.
 
@@ -149,14 +173,14 @@ Adds a component to the calling entity with the passed in sf::Drawable and sf::T
 #### `std::pair<sf::Drawable *, sf::Transformable *> removeComponent(uint32_t idx)`
 Removes the component from entity at the given idx. The removed sf::Drawable and sf::Transformable are returned as a pair. **Be carefull!** Often the sf::Drawable and sf::Transformable point to the same location in memory. Make sure to check this before manipulate that memory location. If idx is not a valid index then both parts of the pair will be NULL.
 
-#### `std::vector<Entity *>::size_type addPossession(Entity &newPossession)`
-Adds an entity as a new possession to the calling entity. If newPossession points to the same location as the calling Entity or any of its ancestors, then the newPossession will not be added. If the newPossession already owned by another Entity then it will be removed from that entity and the calling Entity will become newPossession's owner. This function will return the index that newPossession was added to. std::vector<Entity *>::size_type can be treated like an int.
+#### `std::vector<Entity *>::size_type addPossession(Entity &newPossession, bool adjustForRelativeChange=true)`
+Adds an entity as a new possession to the calling entity. If newPossession points to the same location as the calling Entity or any of its ancestors, then the newPossession will not be added. If the newPossession already owned by another then newPossession will not be added. This function will return the index that newPossession was added to. std::vector<Entity *>::size_type can be treated like an int. If adjustForRelativeChange is true then newPossession's initial global transformations will be kept the same as its current local transformation. This does not prevent the owner from changing newPossession's transform. Otherwise, The current local transform will now be used relative to the new owner.
 
-#### `Entity *removePossession(uint32_t idx)`
-Removes the possession of the entity at the location of idx. The removed possession will be returned by this method. If idx is not a valid index then NULL will be returned.
+#### `Entity *removePossession(uint32_t idx, bool adjustForRelativeChange=true)`
+Removes the possession of the entity at the location of idx. The removed possession will be returned by this method. If idx is not a valid index then NULL will be returned. If adjustForRelativeChange is true, then the global transform applied to the removed Entity by its ancestors will now be applied to the removed Entity. Otherwise, the removed entity's local transform will become its global transform.
 
-#### `int removePossession(Entity &removePossession)`
-Removes the possession of the entity that points to the same location as removePossession. The index of the removed possession will be returned by this method. If removePossession is not one of the calling entity's possessions then -1 will be returned.
+#### `int removePossession(Entity &removePossession, bool adjustForRelativeChange=true)`
+Removes the possession of the entity that points to the same location as removePossession. The index of the removed possession will be returned by this method. If removePossession is not one of the calling entity's possessions then -1 will be returned. If adjustForRelativeChange is true, then the global transform applied to the removed Entity by its ancestors will now be applied to the removed Entity. Otherwise, the removed entity's local transform will become its global transform.
 
 #### `virtual void update(sf::Time tslu)`
 Updates the calling entity by the amount of time passed in. When inheriting from Entity overwrite this function to handle how your inherited class handles the update portion of the game loop. It is highly recommended that if this function is overwritten in an inherited class that Entity::update(tslu) is still called because it handles the updating of all components correctly for you.
