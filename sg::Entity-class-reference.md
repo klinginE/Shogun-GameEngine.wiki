@@ -31,8 +31,16 @@ This class publicly inherits from [sf::Transformable](http://www.sfml-dev.org/do
     sf::Vector2f getGlobalPosition() const
     float getGlobalRotation() const
     sf::Vector2f getGlobalScale() const
+    void setGlobalPosition(float, float)
+    void setGlobalPosition(const sf::Vector2f &)
     void moveGlobally(float, float)
     void moveGlobally(const sf::Vector2f &)
+    void setGlobalRotation(float, bool=true)
+    void rotateGlobally(float, bool=true)
+    void setGlobalScale(float, float)
+    void setGlobalScale(const sf::Vector2f &)
+    void scaleGlobally(float, float)
+    void scaleGlobally(const sf::Vector2f &)
     void setOriginComponent(uint32_t, const sf::Vector2f &)
     void setPositionComponent(uint32_t, const sf::Vector2f &)
     void moveComponent(uint32_t, const sf::Vector2f &)
@@ -128,11 +136,35 @@ Returns the total rotation in the world with taking the global transformation in
 #### `sf::Vector2f getGlobalScale() const`
 Returns the total scale of the in the world with taking the global transform into account.
 
+#### `void setGlobalPosition(float x, float y)`
+Sets the calling entity's global world coordinates to x, y.
+
+#### `void setGlobalPosition(const sf::Vector2f &position)`
+Sets the calling entity's global world coordinates to the passed in sf::Vector2f.
+
 #### `void moveGlobally(float x, float y)`
 Move the calling entity by x and y in the global coordinate system.
 
 #### `void moveGlobally(const sf::Vector2f &offset)`
 Move the calling entity by offset in the global coordinate system.
+
+#### `void setGlobalRotation(float angle, bool useDeg=true)`
+Sets the calling entity's rotation to angle. If useDeg is true then the angle is assumed to be in degrees. Otherwise, the angle is assumed to be in radians.
+
+#### `void rotateGlobally(float angle, bool useDeg=true)`
+Rotates the calling entity by angle. If useDeg is true then the angle is assumed to be in degrees. Otherwise, the angle is assumed to be in radians. This function is redundant as it just calls rotate(angle).
+
+#### `void setGlobalScale(float factorX, float factorY)`
+Sets the calling entity's scale to factorX, factorY.
+
+#### `void setGlobalScale(const sf::Vector2f &factor)`
+Sets the calling entity's scale to factor.
+
+#### `void scaleGlobally(float factorX, float factorY)`
+Scales the calling entity's scale by factorX, factorY. This function is redundant as it just calls scale(factorX, factorY).
+
+#### `void scaleGlobally(const sf::Vector2f &factor)`
+Scales the calling entity's scale by factor. This function is redundant as it just calls scale(factor).
 
 #### `void setOriginComponent(uint32_t idx, const sf::Vector2f &origin)`
 Sets the origin of the component located at idx to the passed in sf::Vector2f. The new origin is always relative to the calling entity's origin. If idx is not a valid index then nothing happens.
