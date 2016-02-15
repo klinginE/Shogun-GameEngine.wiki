@@ -26,6 +26,7 @@ The underlying functionality of GameWindow is the [SFML View](http://www.sfml-de
     sf::Vector2f getSizeInWorld()
     void setRotInWorld(float)
     float getRotInWorld()
+    void setRenderOrder(std::function<bool(const Entity &, const Entity &)>)
     sf::View &getView()
 
 ## Constructor Documentation
