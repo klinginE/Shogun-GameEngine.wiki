@@ -5,29 +5,35 @@ The underlying functionality of GameWindow is the [SFML View](http://www.sfml-de
 ## Constructors
 
     GameWindow()
-    GameWindow(GameWorld *)
-    GameWindow(GameWorld *, sf::Vector2f, sf::Vector2f, sf::Vector2f, sf::Vector2f, float)
-    GameWindow(GameWorld *, sf::Vector2f, sf::Vector2f, sf::Vector2f, sf::Vector2f)
-    GameWindow(GameWorld *, sf::Vector2f, sf::Vector2f, float)
-    GameWindow(GameWorld *, sf::Vector2f, sf::Vector2f)
+    GameWindow(const GameWorld &)
+    GameWindow(const GameWorld &, const sf::Vector2f &,
+               const sf::Vector2f &, const sf::Vector2f &,
+               const sf::Vector2f &, float)
+    GameWindow(const GameWorld &, const sf::Vector2f &,
+               const sf::Vector2f &, const sf::Vector2f &,
+               const sf::Vector2f &)
+    GameWindow(const GameWorld &, const sf::Vector2f &,
+               const sf::Vector2f &, float)
+    GameWindow(const GameWorld &, const sf::Vector2f &,
+               const sf::Vector2f &)
 
 ## Public Member Functions
 
     virtual void render()
-    void setWorld(GameWorld *)
-    GameWorld *getWorld()
-    void setPosInScreen(sf::Vector2f)
-    sf::Vector2f getPosInScreen()
-    void setSizeInScreen(sf::Vector2f)
-    sf::Vector2f getSizeInScreen()
-    void setPosInWorld(sf::Vector2f)
-    sf::Vector2f getPosInWorld()
-    void setSizeInWorld(sf::Vector2f)
-    sf::Vector2f getSizeInWorld()
+    void setWorld(const GameWorld &)
+    const GameWorld * getWorld() const
+    void setPosInScreen(const sf::Vector2f &)
+    const sf::Vector2f & getPosInScreen() const
+    void setSizeInScreen(const sf::Vector2f &)
+    const sf::Vector2f & getSizeInScreen() const
+    void setPosInWorld(const sf::Vector2f &)
+    const sf::Vector2f & getPosInWorld() const
+    void setSizeInWorld(const sf::Vector2f &)
+    const sf::Vector2f & getSizeInWorld() const
     void setRotInWorld(float)
-    float getRotInWorld()
+    float getRotInWorld() const
     void setRenderOrder(std::function<bool(const Entity &, const Entity &)>)
-    sf::View &getView()
+    const sf::View * getView() const
 
 ## Constructor Documentation
 
@@ -35,23 +41,23 @@ The underlying functionality of GameWindow is the [SFML View](http://www.sfml-de
 
 The default constructor for GameWindow. Sets the window to fill the screen, and be centered around the (0,0) point in its world with no rotation. Also, it defaults to have no world, so a world must be set after using the default constructor.
 
-#### `GameWindow(GameWorld *)`
+#### `GameWindow(const GameWorld &)`
 
 A constructor that initializes the GameWindow's reference to its world. The positions, sizes, and rotation is set to be their default values (described in `GameWindow()`).
 
-#### `GameWindow(GameWorld *world, sf::Vector2f positionInScreen, sf::Vector2f sizeInScreen, sf::Vector2f positionInWorld, sf::Vector2f sizeInWorld, float rotationInWorld)`
+#### `GameWindow(const GameWorld & world, const sf::Vector2f & positionInScreen, const sf::Vector2f & sizeInScreen, const sf::Vector2f & positionInWorld, const sf::Vector2f & sizeInWorld, float rotationInWorld)`
 
 Initializes the world reference, position in screen, size in screen, position in world, size in world, and rotation in world.
 
-#### `GameWindow(GameWorld *world, sf::Vector2f positionInScreen, sf::Vector2f sizeInScreen, sf::Vector2f positionInWorld, sf::Vector2f sizeInWorld)`
+#### `GameWindow(const GameWorld & world, const sf::Vector2f & positionInScreen, const sf::Vector2f & sizeInScreen, const sf::Vector2f & positionInWorld, const sf::Vector2f & sizeInWorld)`
 
 Initializes the world reference, position in screen, size in screen, position in world, and size in world.
 
-#### `GameWindow(GameWorld *world, sf::Vector2f positionInWorld, sf::Vector2f sizeInWorld, float rotationInWorld)`
+#### `GameWindow(const GameWorld & world, const sf::Vector2f & positionInWorld, const sf::Vector2f & sizeInWorld, float rotationInWorld)`
 
 Initializes the world reference, position in world, size in world, and rotation in world.
 
-#### `GameWindow(GameWorld *world, sf::Vector2f positionInScreen, sf::Vector2f sizeInScreen)`
+#### `GameWindow(const GameWorld & world, const sf::Vector2f & positionInScreen, const sf::Vector2f & sizeInScreen)`
 
 Initializes the world reference, position in screen, and size in screen.
 
@@ -61,35 +67,35 @@ Initializes the world reference, position in screen, and size in screen.
 
 Renders entities in the world that are within the bounds of the game window.
 
-#### `void setWorld(GameWorld *)`
+#### `void setWorld(const GameWorld & newWorld)`
 
 Sets the world reference that this game window is pointing to.
 
-#### `GameWorld *getWorld()`
+#### `const GameWorld * getWorld() const`
 
-Gets the world reference that this game window is pointing to.
+Gets the address of the world that this game window is pointing to.
 
-#### `void setPosInScreen(sf::Vector2f)`
+#### `void setPosInScreen(const sf::Vector2f &)`
 
 Sets the position of the top left of this game window in the screen.
 
-#### `sf::Vector2f getPosInScreen()`
+#### `sf::Vector2f getPosInScreen() const`
 
 Gets the position of the top left of this game window in the screen.
 
-#### `void setSizeInScreen(sf::Vector2f)`
+#### `void setSizeInScreen(const sf::Vector2f &)`
 
 Sets the size of this game window in the screen. A width or height of 1.0 means the window fills the whole width or height of the screen.
 
-#### `sf::Vector2f getSizeInScreen()`
+#### `sf::Vector2f getSizeInScreen() const`
 
 Gets the size of this game window in the screen.
 
-#### `void setPosInWorld(sf::Vector2f)`
+#### `void setPosInWorld(const sf::Vector2f &)`
 
 Sets the position of the center of this game window within the world.
 
-#### `sf::Vector2f getPosInWorld()`
+#### `sf::Vector2f getPosInWorld() const`
 
 Gets the position of the center of this game window within the world.
 
@@ -105,7 +111,7 @@ Gets the size of this game window within the world.
 
 Sets the rotation of this game window within the world in degrees.
 
-#### `float getRotInWorld()`
+#### `float getRotInWorld() const`
 
 Gets the rotation of this game window within the world in degrees.
 
@@ -120,6 +126,6 @@ An example for setting a vertical render order:
         return e1.getPosition().y > e2.getPosition().y;
     });
 
-#### `sf::View &getView()`
+#### `const sf::View * getView() const`
 
 Gets a reference to the SFML view that this render window manages.
