@@ -7,7 +7,7 @@ As a singleton, StateManager has no constructors.
 ## Public Member Functions
 
     StateManager &inst()
-    void pushState(GameState *state)
+    void pushState(GameState &state)
     GameState *popState()
     GameState *peekState()
 
@@ -17,7 +17,7 @@ As a singleton, StateManager has no constructors.
 
 Used to access all the other member functions. As an example, to pop a state, the function call looks like: `sg::StateManager.inst().popState()`
 
-#### `void pushState(GameState *state)`
+#### `void pushState(GameState &state)`
 
 Adds a game-state to the top of the stack.
 
