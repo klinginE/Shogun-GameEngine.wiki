@@ -1,4 +1,4 @@
-#TODO: needs updating.
+#TODO: class documentation needs updating.
 
 The input manager contains mappings from key presses to function calls. This allows developers to map input to logic without having to process the input themselves.
 
