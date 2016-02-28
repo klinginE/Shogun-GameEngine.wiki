@@ -1,6 +1,4 @@
-#TODO: class documentation needs updating.
-
-The input manager contains mappings from key presses to function calls. This allows developers to map input to logic without having to process the input themselves.
+The input manager contains mappings from events to function calls. This allows developers to have logic to respond to SFML events such as window closing, window re-sizing, mouse moving, etc.
 
 ## Public Member Functions
 
@@ -15,16 +13,12 @@ The input manager contains mappings from key presses to function calls. This all
 
 #### `void addAction(sf::Event::EventType, std::function<void(const sf::Time, const sf::Event)> callback)`
 
-Maps the key to call the callback function when pressed.
+Maps the event-type to call the callback function when the event occurs.
 
 #### `void clearAction(sf::Event::EventType)`
 
-Clears the action that triggers when the key is pressed.
+Clears the action that triggers when the event of type event-type occurs.
 
 #### `std::function<void()> getAction(sf::Event::EventType)`
 
-Returns the function that is called when the key is pressed.
-
-#### `void processInput(sf::Event::EventType)`
-
-Checks which keys are currently pressed and calls the corresponding functions that map to pressed keys.
+Returns the function that is called when the event of type event-type occurs.
