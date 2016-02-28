@@ -7,7 +7,6 @@ The input manager contains mappings from events to function calls. This allows d
                                       const sf::Event)>)
     void clearAction(sf::Event::EventType)
     std::function<void(const sf::Time, const sf::Event)> getAction(sf::Event::EventType) const
-    void processInput(sf::Event::EventType)
 
 ## Member Function Documentation
 
