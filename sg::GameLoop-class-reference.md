@@ -7,7 +7,8 @@ As a singleton, GameLoop has no constructors.
 ## Public Member Functions
 
     static GameLoop & inst()
-    void init(sf::Vector2u windowDimensions, sf::String windowName)
+    void init(const sf::Vector2u &windowDimensions,
+              const sf::String &windowName)
     void start()
     sf::RenderWindow &getRenderWindow()
 
@@ -17,7 +18,7 @@ As a singleton, GameLoop has no constructors.
 
 Used to access all the other member functions. As an example: `sg::GameLoop.inst().start()`
 
-#### `void init(sf::Vector2u windowDimensions, sf::String windowName)`
+#### `void init(const sf::Vector2u windowDimensions, const sf::String windowName)`
 
 Initializes the SFML graphics window. The window's dimensions are set to `windowDimensions`, and the window's name is set to `windowName`.
 
