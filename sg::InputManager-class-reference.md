@@ -18,6 +18,6 @@ Maps the event-type to call the callback function when the event occurs.
 
 Clears the action that triggers when the event of type event-type occurs.
 
-#### `std::function<void()> getAction(sf::Event::EventType)`
+#### `std::function<void()> getAction(sf::Event::EventType) const`
 
 Returns the function that is called when the event of type event-type occurs.
