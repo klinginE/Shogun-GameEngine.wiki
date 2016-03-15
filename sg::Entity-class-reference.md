@@ -50,6 +50,8 @@ This class publicly inherits from [sf::Transformable](http://www.sfml-dev.org/do
     void scaleComponent(uint32_t, const sf::Vector2f &)
     sf::FloatRect getSurfaceBounds(bool=true) const
     sf::FloatRect getTextureBounds(bool=true) const
+    bool isPointInSurfaceBounds(sf::Vector2f &, bool) const
+    bool isPointInTextureBounds(sf::Vector2f &, bool) const
     std::vector<sg::Component *>::size_type addDrawable(sf::Drawable &, bool=true)
     std::vector<sg::Component *>::size_type addTransformable(sf::Transformable &, bool=true)
     std::vector<sg::Component *>::size_type addComponent(sf::Drawable &, sf::Transformable &)
@@ -192,6 +194,12 @@ Returns a rectangle that encapsulates the sf::Transformables of the calling Enti
 
 #### `sf::FloatRect getTextureBounds(bool useGlobal=true) const`
 Returns a rectangle that encapsulates the sf::Drawables of the calling Entity's components. If useGlobal is true, then all transformations will be applied when calculating the bounds, otherwise, no transformations are applied during the calculations resulting in the local bounds being returned.
+
+#### `bool isPointInSurfaceBounds(sf::Vector2f &, bool) const`
+Returns true if the provided vector lies within the calling entity's surface bounds, otherwise returns false.
+
+#### `bool isPointInTextureBounds(sf::Vector2f &, bool) const`
+Returns true if the provided vector lies within the calling entity's texture bounds, otherwise returns false.
 
 #### `std::vector<sg::Component *>::size_type addDrawable(sf::Drawable &newDrawable, bool makeTransformable=true)`
 Adds a component to the calling entity with the passed in sf::Drawable. If makeTransformable is true and newDrawable can be cast into a sf::Transformable, then newDrawable will also be used as the transformable for the new component, otherwise, newDrawable is only added as a sf::Drawable. This function will return the index in which the sf::Drawable is added. std::vector<sg::Component *>::size_type can be treated like int. If newDrawable is used as a sf::Transformable and it is a sg::Entity then this function will throw an invalid_argument exception.
