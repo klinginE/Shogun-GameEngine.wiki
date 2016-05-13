@@ -1,5 +1,5 @@
 ## Welcome to the Shogun-GameEngine wiki!
-Shogun is an open source C++ game engine built on top of SFML. It is designed to be fast, and easy to use as well as completely generalized for 2D games. It integrates well with SFML and encapsulates some of its features. Shogun is currently in the very early phases of development.
+Shogun is an open source C++ game engine built on top of SFML. It is designed to be fast, and easy to use as well as completely generalized for 2D games. It integrates well with SFML and encapsulates some of its features. Shogun is currently in the early phases of development.
 
 #### Documentation
 1. [Design Overview](https://github.com/klinginE/Shogun-GameEngine/wiki/Design-Overview)
@@ -15,4 +15,5 @@ Shogun is an open source C++ game engine built on top of SFML. It is designed to
 11. [Component class](https://github.com/klinginE/Shogun-GameEngine/wiki/sg::Component-class-reference)
 
 #### How-To
-1. [Simple Start Up](https://github.com/klinginE/Shogun-GameEngine/wiki/Simple-Start-Up)
+1. [Installation]()
+2. [Simple Start Up](https://github.com/klinginE/Shogun-GameEngine/wiki/Simple-Start-Up)
