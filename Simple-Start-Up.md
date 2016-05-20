@@ -1,6 +1,3 @@
-# How-To Start a Game
-Before we get into some code lets first introduce some Shogun basics.
-
 ### About Shogun Modules and Including Header Files
 Shogun has two modules Management and Elements. Management is used for the structure of the game and Elements is used for objects that make up the model of the game. When including header files from these modules the pastern is as follows: #include\<Shogun/ModuleName/ClassName.hpp\>.
 
