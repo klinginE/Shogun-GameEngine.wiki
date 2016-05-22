@@ -27,7 +27,7 @@ When using Shogun starting up a game is very easy, all we need is to init a game
 
     }
 
-These few lines of code is all it takes to get thing started. There is a lot more to be done before a we have a functioning game, but this will give us a solid base to work from.
+These few lines of code is all it takes to get things started. There is a lot more to be done before we have a fully functioning game, but this will give us a solid base to work from.
 
 ### How to compile the code
 When compiling Shogun code we must make sure to link in both SFML libraries and the Shogun library. Use the following line to compile the code into a working executable.
