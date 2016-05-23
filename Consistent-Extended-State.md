@@ -13,7 +13,6 @@ In Shogun each sg::GameState object has an sg::InputManager object as one of its
 
         protected:
             sg::InputManager im;
-            bool paused = false;
 
         public:
             MyState();
@@ -42,10 +41,10 @@ In Shogun each sg::GameState object has an sg::InputManager object as one of its
             }
         });
         this->im.addAction(sf::Event::EventType::LostFocus, [=](const sf::Time t, const sf::Event e) {
-            this->paused = true;
+            sg::GameLoop::inst().pause();
         });
         this->im.addAction(sf::Event::EventType::GainedFocus, [=](const sf::Time t, const sf::Event e) {
-            this->paused = false;
+            sg::GameLoop::inst().unpause();
         });
         this->setInputManager(this->im);
 
