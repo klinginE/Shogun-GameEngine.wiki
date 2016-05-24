@@ -18,3 +18,4 @@ Shogun is an open source C++ game engine built on top of SFML. It is designed to
 1. [Installation](https://github.com/klinginE/Shogun-GameEngine/wiki/Instalation)
 2. [Simple Start Up](https://github.com/klinginE/Shogun-GameEngine/wiki/Simple-Start-Up)
 3. [Consistent Extended State](https://github.com/klinginE/Shogun-GameEngine/wiki/Consistent-Extended-State)
+4. [Basic Splash Screen](https://github.com/klinginE/Shogun-GameEngine/wiki/Basic-Splash-Screen)
