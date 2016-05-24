@@ -153,8 +153,6 @@ The code sections below creates a splash screen that demonstrates simple renderi
             sg::GameWorld tWorld;
             sf::Font arial;
             sf::Text developed;
-            sf::Text presents;
-            sf::Text title;
             sf::Texture logoTexture;
             sf::Sprite logoSprite;
             sg::Entity textEntity;
