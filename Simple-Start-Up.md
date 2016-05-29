@@ -32,6 +32,6 @@ These few lines of code is all it takes to get things started. There is a lot mo
 ### How to compile the code
 When compiling Shogun code we must make sure to link in both SFML libraries and the Shogun library. Use the following line to compile the code into a working executable.
 
-    g++ -fopenmp -std=c++11 -o myGame gameCode.cpp -lsfml-graphics -lsfml-window -lsfml-system -lshogun-all
+    g++ -fopenmp -std=c++11 -o myGame gameCode.cpp -lsfml-audio -lsfml-graphics -lsfml-network -lsfml-system -lsfml-window -lshogun-all
 
-Make sure to include the -fopenmp, -std=c++11, -lsfml-graphics, -lsfml-window, -lsfml-system, and -lshogun-all flags as all of which are required to compile. Upon running the code you should see a black window appear in the middle of your screen.
+Make sure to include the -fopenmp, -std=c++11, -lsfml-audio, -lsfml-graphics, -lsfml-network, -lsfml-system, -lsfml-window, and -lshogun-all flags as all of which are required to compile. Upon running the code you should see a black window appear in the middle of your screen.
