@@ -177,7 +177,7 @@ Finally, we get to the main state of this how-to. For this game we are having th
     };
 
 ### TitleState.cpp
-The bulk of the code resides in the constructor. During construction there are four main steps. The first step is to set up the window and world. The world contains entities that the window will render if they are within its bounds.
+The bulk of the code resides in the constructor. During construction there are four main steps. The first step is to set up the window and world. The world contains entities that the window will render if they are within its bounds. The window size and position of the window in the screen are given as a percentage of the RenderWindow's size. The position and size of the window in the world is given in world coordinates. In order to guarantee that the rendering of objects are not skewed the size of the window in the world must have the same aspect ratio of the size in the world. The second step is to set the development text. This requires us to load the a font first. Because we are fading the text in and out we have to set the text color so that the alpha is set to 0 to start out. The next step is to load the logo as a sprite and also set its alpha to 0. The last step is to set the entities position and add it to the world. The update function changes the alpha value of the text and the logo and causes these elements to fade in and out at a reasonable rate.
 
     #include "TitleState.hpp"
 
@@ -207,7 +207,7 @@ The bulk of the code resides in the constructor. During construction there are f
         this->developed.setColor(sf::Color(255, 255, 255, this->fadeAlpha));
         this->developed.setFont(arial);
         this->developed.setString("Developed Using Shogun Game Engine");
-        this->developed.setOrigin(this->developed.getLocalBounds().width /2.0f, this->developed.getLocalBounds().height / 2.0f);
+        this->developed.setOrigin(this->developed.getLocalBounds().width / 2.0f, this->developed.getLocalBounds().height / 2.0f);
         this->developed.move(0.0f, 60.0f);
         this->textEntity.addDrawable(this->developed, false);
 
@@ -261,6 +261,7 @@ The bulk of the code resides in the constructor. During construction there are f
     }
 
 ### Makefile
+This Makefile compiles is an example of how this code can be compiled.
     CC=g++
     CFLAGS=-c -g -Wall -pedantic -std=c++11
     LIB_FLAGS=-lsfml-graphics -lsfml-window -lsfml-system -lshogun-all
