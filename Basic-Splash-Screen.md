@@ -5,6 +5,8 @@ Getting things rendering is an important first stage in development. Luckily, Sh
 The code sections below creates a splash screen that demonstrates simple rendering and interacts with the update loop. This code can also be found in the 'samples/splashScreen/' directory of the Shogun repository.
 
 ### MainGame.hpp
+We use this header files as as simple way of consistently accessing global information. This keeps the game consistent across all states of the game by defining several static variables.
+
     #pragma once
 
     //c++ includes
@@ -33,6 +35,8 @@ The code sections below creates a splash screen that demonstrates simple renderi
     };
 
 ### MainGame.cpp
+The main game code first sets all static members of MainGame.hpp, then it starts the game up using an object of our extended TitleState class. The GAME_SIZE_SMALL is set to be 85% of the screens size and that is the size of the screen this game will start out in. Later on in this how-to we show how Shogun can be used to transition between the small screen and full screen.
+
     //Shogun Includes
     #include <Shogun/Management/GameLoop.hpp>
     #include <Shogun/Management/StateManager.hpp>
@@ -85,6 +89,8 @@ The code sections below creates a splash screen that demonstrates simple renderi
     }
 
 ### BaseState.hpp
+Using what we learned from the previous how-to, we want to have a consistent base state for all states in our game. This header file defines a basic state for our game.
+
     #pragma once
 
     #include <Shogun/Management/GameState.hpp>
@@ -102,6 +108,8 @@ The code sections below creates a splash screen that demonstrates simple renderi
     };
 
 ### BaseState.cpp
+The base state class only implements a single constructor and no other functions. The constructor adds three actions to the input manager and sets the state's input manager. The first action is triggered when a key is pressed. Specifically, when the escape key is pressed then the game will toggle between the small screen and big screen. The second action pauses the game when it looses focus, and the final action resumes the game when focus is gained.
+
     #include "BaseState.hpp"
 
     BaseState::BaseState() :
@@ -133,6 +141,8 @@ The code sections below creates a splash screen that demonstrates simple renderi
     }
 
 ### TitleState.hpp
+Finally, we get to the main state of this how-to. For this game we are having the title state start our game and display the Shogun game engine logo. We will have the logo fade in and out as time passes.
+
     #pragma once
 
     //Shogun includes
@@ -167,6 +177,8 @@ The code sections below creates a splash screen that demonstrates simple renderi
     };
 
 ### TitleState.cpp
+The bulk of the code resides in the constructor. During construction there are four main steps. The first step is to set up the window and world. The world contains entities that the window will render if they are within its bounds.
+
     #include "TitleState.hpp"
 
     #include <iostream>
@@ -175,6 +187,7 @@ The code sections below creates a splash screen that demonstrates simple renderi
     BaseState()
     {
 
+        //Init window
         this->tWindow.setWorld(this->tWorld);
         this->tWindow.setPosInScreen(sf::Vector2f(0.0f, 0.0f));
         this->tWindow.setSizeInScreen(sf::Vector2f(1.0f, 1.0f));
@@ -183,10 +196,12 @@ The code sections below creates a splash screen that demonstrates simple renderi
         this->addWindow(tWindow);
         this->addWorld(tWorld);
 
+        //Load font
         std::string fontPath(MainGame::RESOURCE_PATH + MainGame::PATH_DELIM + MainGame::FONTS_DIR + MainGame::PATH_DELIM + "arial.ttf");
         if (!arial.loadFromFile(fontPath))
             std::cerr << "Error, could not load font from file at: " << fontPath << std::endl;
 
+        //Set developed text
         this->developed.setCharacterSize(30);
         this->developed.setStyle(sf::Text::Regular);
         this->developed.setColor(sf::Color(255, 255, 255, this->fadeAlpha));
@@ -194,9 +209,9 @@ The code sections below creates a splash screen that demonstrates simple renderi
         this->developed.setString("Developed Using Shogun Game Engine");
         this->developed.setOrigin(this->developed.getLocalBounds().width /2.0f, this->developed.getLocalBounds().height / 2.0f);
         this->developed.move(0.0f, 60.0f);
-
         this->textEntity.addDrawable(this->developed, false);
 
+        //Set logo image
         this->logoTexture.loadFromFile(MainGame::RESOURCE_PATH + MainGame::PATH_DELIM + MainGame::IMAGES_DIR + MainGame::PATH_DELIM + "shogunLogo_white.png");
         this->logoSprite.setTexture(this->logoTexture);
         const sf::Color lcolor = this->logoSprite.getColor();
@@ -206,6 +221,7 @@ The code sections below creates a splash screen that demonstrates simple renderi
         this->logoSprite.move(0.0f, -60.0f);
         this->textEntity.addDrawable(this->logoSprite);
 
+        //Set position of entity and add it to the world
         this->textEntity.setPosition(this->tWindow.getSizeInWorld()/2.0f);
         this->tWorld.addEntity(this->textEntity);
 
