@@ -262,6 +262,7 @@ The bulk of the code resides in the constructor. During construction there are f
 
 ### Makefile
 This Makefile compiles is an example of how this code can be compiled.
+
     CC=g++
     CFLAGS=-c -g -Wall -pedantic -std=c++11
     LIB_FLAGS=-lsfml-graphics -lsfml-window -lsfml-system -lshogun-all
